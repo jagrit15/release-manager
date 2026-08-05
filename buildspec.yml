@@ -1,0 +1,15 @@
+version: 0.2
+
+phases:
+  pre_build:
+    commands:
+      - echo "Starting deployment..."
+
+  build:
+    commands:
+      - echo "Deploying website to S3..."
+      - aws s3 sync . s3://release-manager-poc-jack --exclude ".git/*" --exclude "buildspec.yml" --delete
+
+  post_build:
+    commands:
+      - echo "Deployment completed successfully."
